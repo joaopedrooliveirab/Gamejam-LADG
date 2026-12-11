@@ -46,6 +46,19 @@ describe('game store', () => {
     expect(state.status).toBe('TASK_MANAGER');
   });
 
+  it('impede conclusao apos penalidade fatal', () => {
+    const store = useGameStore.getState();
+    store.startGame();
+    store.startProtocol('DEFRAGMENTATION');
+    store.applyDamage(100);
+
+    useGameStore.getState().completeProtocol('DEFRAGMENTATION');
+    const state = useGameStore.getState();
+    expect(state.status).toBe('GAME_OVER');
+    expect(state.integrity).toBe(0);
+    expect(state.completedProtocols).not.toContain('DEFRAGMENTATION');
+  });
+
   it('reinicia todos os estados compartilhados', () => {
     useGameStore.getState().applyDamage(40);
     useGameStore.getState().pause();

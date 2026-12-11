@@ -92,6 +92,22 @@ describe('sessao do protocolo de invasao de rede', () => {
     expect(timer.tick(70_000)).toEqual({ remainingSeconds: 0, expired: false });
   });
 
+  it('aplica somente o primeiro evento entre destino e timeout', () => {
+    const session = new NetworkBreachSession(NETWORK_MAPS);
+    session.startMap();
+    const route = findSafeRoute(NETWORK_MAPS[0]);
+    expect(route).not.toBeNull();
+    const runId = session.snapshot.runId;
+    const finalNode = route!.at(-1);
+    if (!finalNode) return;
+
+    for (const nodeId of route!.slice(1, -1)) {
+      session.selectNode(nodeId);
+    }
+    expect(session.selectNode(finalNode)?.protocolCompleted).toBe(false);
+    expect(session.timeout(runId)).toBe(false);
+  });
+
   it('aplica dano e transicao final via store uma unica vez', () => {
     const store = useGameStore.getState();
     store.startGame();

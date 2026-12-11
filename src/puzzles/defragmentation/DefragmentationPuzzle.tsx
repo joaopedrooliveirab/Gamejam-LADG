@@ -13,6 +13,7 @@ import {
   createFragmentAnswer,
   placeFragment,
   removeFragment,
+  resolveDefragmentationTimeout,
   validateAnswer,
 } from './rules';
 import type { FragmentAnswer } from './types';
@@ -44,7 +45,6 @@ function DefragmentationRound({ roundIndex, onRoundComplete }: DefragmentationRo
   const [feedback, setFeedback] = useState('Confirme o início para ativar o temporizador.');
   const gateRef = useRef(createEventGate());
   const isPaused = useGameStore((state) => state.isPaused);
-  const integrity = useGameStore((state) => state.integrity);
   const applyDamage = useGameStore((state) => state.applyDamage);
   const reduceEffects = useSettingsStore((state) => state.reduceEffects);
   const prefersReducedMotion = useReducedMotion();
@@ -52,18 +52,26 @@ function DefragmentationRound({ roundIndex, onRoundComplete }: DefragmentationRo
 
   const handleTimeout = useCallback(() => {
     if (!gateRef.current.tryProcess()) return;
+    const timeoutResult = resolveDefragmentationTimeout(
+      useGameStore.getState().integrity,
+    );
     applyDamage(15);
     useGameStore.getState().publishNarrativeEvent('PLAYER_ERROR', {
       protocol: 'DEFRAGMENTATION',
       source: 'defragmentation',
     });
-    setFeedback('Tempo esgotado. -15 pontos de integridade.');
-    if (integrity > 15) {
+    setFeedback(
+      timeoutResult.defeated
+        ? 'Tempo esgotado. Integridade perdida.'
+        : 'Tempo esgotado. -15 pontos de integridade. Reinicie a rodada para tentar novamente.',
+    );
+    setStarted(false);
+    setSelectedFragmentId(null);
+    if (timeoutResult.shouldResetRound) {
       setAnswer(createFragmentAnswer(round.word));
-      setSelectedFragmentId(null);
-      gateRef.current = createEventGate();
     }
-  }, [applyDamage, integrity, round.word]);
+    gateRef.current = createEventGate();
+  }, [applyDamage, round.word]);
 
   const remainingSeconds = useGameTimer({
     durationSeconds: round.durationSeconds,

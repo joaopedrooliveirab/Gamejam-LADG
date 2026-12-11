@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useReducedMotion } from 'motion/react';
 import {
   getCharacterSpritePath,
   getNextSpriteFrame,
@@ -46,8 +47,12 @@ export function CharacterSprite(props: CharacterSpriteProps) {
       } = props;
       const storePaused = useGameStore((state) => state.isPaused);
       const storeReduceEffects = useSettingsStore((state) => state.reduceEffects);
+      const prefersReducedMotion = useReducedMotion();
       const shouldPause = paused ?? storePaused;
-      const shouldReduceEffects = reduceEffects ?? storeReduceEffects;
+      const shouldReduceEffects =
+        reduceEffects === true
+        || storeReduceEffects
+        || prefersReducedMotion === true;
       const [animatedFrame, setAnimatedFrame] = useState<CharacterFrame>(frame ?? 1);
   const [failedSource, setFailedSource] = useState<string | null>(null);
       const selectedFrame = frame ?? animatedFrame;

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useGameStore } from '../store/gameStore';
 import { MonotonicCountdown } from '../utils/monotonicCountdown';
 
@@ -24,10 +24,21 @@ export function useGameTimer({
     remainingSeconds: safeDuration,
   });
   const [countdown] = useState(() => new MonotonicCountdown());
+  const sessionWasStarted = useRef(false);
 
   useEffect(() => {
     countdown.reset(safeDuration);
   }, [countdown, safeDuration, resetKey]);
+
+  useEffect(() => {
+    if (isStarted && !sessionWasStarted.current) {
+      countdown.reset(safeDuration);
+      sessionWasStarted.current = true;
+    }
+    if (!isStarted) {
+      sessionWasStarted.current = false;
+    }
+  }, [countdown, isStarted, safeDuration]);
 
   useEffect(() => {
     if (!isStarted) return undefined;

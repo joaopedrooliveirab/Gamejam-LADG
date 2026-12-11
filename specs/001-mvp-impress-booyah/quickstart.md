@@ -1,7 +1,6 @@
 # Quickstart
 
-Este guia descreve validações previstas para uma implementação futura. Não executa instalação
-ou inicialização nesta etapa.
+Este guia descreve a execução e validação do MVP implementado.
 
 ## Pré-requisitos previstos
 
@@ -37,12 +36,12 @@ ou inicialização nesta etapa.
 - Ao concluir o segundo mapa, confirme a extração e verifique que a tela de vitória mostra
   o tempo total ativo da partida. O tempo deve parar durante pausa e retomada.
 
-## Inicialização prevista
+## Inicialização
 
 O projeto deve permanecer na raiz atual. A implementação futura deve configurar a aplicação
 sem sobrescrever `.agents`, `.specify`, `specs` ou conteúdo existente.
 
-Comandos a serem registrados no futuro:
+Comandos disponíveis:
 
 ```bash
 npm install
@@ -66,6 +65,17 @@ npm run lint
 Resultado esperado: nenhum teste crítico permite estado sem saída ou penalidade duplicada.
 
 ## Validação manual completa
+
+Evidência confirmada pela equipe: os três puzzles foram validados em testes manuais na versão
+de produção gerada por `npm run build` e servida por `npm run preview`. A equipe confirmou
+também partida completa, extração e vitória, derrota natural e reinicialização, pausa manual
+e retomada, pausa automática ao trocar de aba, preservação do tempo e do progresso e redução
+de efeitos visuais no Firefox.
+
+Essa evidência não confirma Chromium/Chrome, minimização do navegador, nem as resoluções
+1280×720 e 1920×1080. Também não substitui validações pendentes de contraste, foco,
+legibilidade e preservação manual de processos, fragmentos e mapa de rede durante toda a
+recuperação de foco.
 
 1. Abra o menu em 1280x720 e 1920x1080.
 2. Inicie a invasão e confirme que o primeiro temporizador começa somente após confirmação.

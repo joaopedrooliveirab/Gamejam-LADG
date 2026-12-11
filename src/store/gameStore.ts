@@ -144,6 +144,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
   startIntroduction: () =>
     set({ status: 'INTRODUCTION', isPaused: false }),
   startProtocol: (protocol) => {
+    const previousStatus = get().status;
     set((state) => {
       const nextStatus = getProtocolStatus(protocol);
       if (!canTransition(state.status, nextStatus)) return state;
@@ -153,7 +154,10 @@ export const useGameStore = create<GameStore>((set, get) => ({
         isPaused: false,
       };
     });
-    if (get().status === getProtocolStatus(protocol)) {
+    if (
+      get().status === getProtocolStatus(protocol)
+      && previousStatus !== get().status
+    ) {
       get().publishNarrativeEvent('PROTOCOL_START', { protocol });
     }
   },

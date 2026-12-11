@@ -5,6 +5,7 @@ import {
   createFragmentAnswer,
   placeFragment,
   removeFragment,
+  resolveDefragmentationTimeout,
   shuffleFragments,
   validateAnswer,
 } from '../../src/puzzles/defragmentation/rules';
@@ -64,6 +65,25 @@ describe('desfragmentacao', () => {
     expect(gate.tryProcess()).toBe(true);
     expect(gate.tryProcess()).toBe(false);
   });
+
+  it.each([
+    [1, 0, true, false],
+    [10, 0, true, false],
+    [15, 0, true, false],
+    [16, 1, false, true],
+    [30, 15, false, true],
+    [100, 85, false, true],
+  ])(
+    'resolve timeout com integridade inicial %i',
+    (integrity, residual, defeated, shouldResetRound) => {
+      expect(resolveDefragmentationTimeout(integrity)).toEqual({
+        integrityAfterPenalty: residual,
+        defeated,
+        shouldResetRound,
+        penalty: 15,
+      });
+    },
+  );
 
   it('detectar senha incorreta completa', () => {
     const answer = createFragmentAnswer('BOSS', () => 0);

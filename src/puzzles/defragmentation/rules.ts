@@ -81,3 +81,25 @@ export function createEventGate(): { tryProcess: () => boolean } {
     },
   };
 }
+
+export interface DefragmentationTimeoutResult {
+  integrityAfterPenalty: number;
+  defeated: boolean;
+  shouldResetRound: boolean;
+  penalty: 15;
+}
+
+export function resolveDefragmentationTimeout(
+  integrityBeforePenalty: number,
+): DefragmentationTimeoutResult {
+  const safeIntegrity = Number.isFinite(integrityBeforePenalty)
+    ? Math.max(0, Math.min(100, integrityBeforePenalty))
+    : 0;
+  const integrityAfterPenalty = Math.max(0, safeIntegrity - 15);
+  return {
+    integrityAfterPenalty,
+    defeated: integrityAfterPenalty === 0,
+    shouldResetRound: integrityAfterPenalty > 0,
+    penalty: 15,
+  };
+}

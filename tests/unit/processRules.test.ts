@@ -61,6 +61,18 @@ describe('regras do gerenciador de processos', () => {
     expect(gate.tryProcess()).toBe(false);
   });
 
+  it('ignora expiracao apos o encerramento de uma ameaca', () => {
+    const session = new ProcessManagerSession();
+    session.start(0);
+    const process = session.generate(0);
+    expect(process).not.toBeNull();
+    if (!process) return;
+
+    const closed = session.close(process.id);
+    expect(closed.result.neutralized).toBe(true);
+    expect(session.expireDue(20_000)).toBe(0);
+  });
+
   it('preserva processos, expiracoes e geracao durante pausa', () => {
     const session = new ProcessManagerSession();
     session.start(0);

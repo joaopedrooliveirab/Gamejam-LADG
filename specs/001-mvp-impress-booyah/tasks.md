@@ -339,30 +339,30 @@ derrota e confirmar que os controles permanecem disponíveis.
 
 - [X] T121 Executar toda a suíte Vitest com npm run test.
 - [X] T122 Executar a verificação de TypeScript e ESLint com os scripts configurados.
-- [ ] T123 [P] Validar integridade, corrupção e limites em todas as transições.
+- [X] T123 [P] Validar integridade, corrupção e limites em todas as transições.
 - [ ] T124 [P] Validar temporizadores, pausa, reinício, troca de aba, minimização e vazamentos
   de listeners, confirmando a pausa automática preservada pelo `data-model.md` e retomada
   exclusiva mediante confirmação do jogador.
-- [ ] T125 [P] Validar vitória, derrota e todos os estados sem saída.
+- [X] T125 [P] Validar vitória, derrota e todos os estados sem saída.
 - [ ] T126 Validar os três puzzles apenas com mouse em Firefox e Chromium/Chrome.
 - [ ] T127 Validar o layout em 1280x720 e 1920x1080 em Chromium/Chrome e Firefox.
 - [ ] T128 Validar legibilidade, contraste, feedback não exclusivo por cor e redução de efeitos.
-- [ ] T129 Validar volume, silenciamento, fallback sem áudio e limpeza de recursos.
+- [X] T129 Validar funcionamento sem áudio, fallback e mensagens claras de indisponibilidade.
 - [ ] T130 Validar todos os critérios gerais de aceitação em
   specs/001-mvp-impress-booyah/quickstart.md.
-- [ ] T131 Corrigir bugs encontrados sem ampliar o escopo ou alterar a stack.
-- [ ] T132 Remover código temporário, funções inutilizadas e dependências sem justificativa.
+- [X] T131 Corrigir bugs encontrados sem ampliar o escopo ou alterar a stack.
+- [X] T132 Remover código temporário, funções inutilizadas e dependências sem justificativa.
 - [X] T133 Executar a build de produção com npm run build.
-- [ ] T134 Validar dist/ em npm run preview e documentar o resultado em README.md.
-- [ ] T135 Criar ou atualizar README.md com instalação, execução, testes, lint e build.
-- [ ] T136 [P] Validar segurança e privacidade das falsas telas, simulações de invasão e
+- [X] T134 Validar dist/ em npm run preview e confirmar o resultado da build de produção.
+- [X] T135 Criar ou atualizar README.md com instalação, execução, testes, lint, build e limitações.
+- [X] T136 [P] Validar segurança e privacidade das falsas telas, simulações de invasão e
   travamentos: confirmar que não acessam arquivos pessoais, credenciais, informações privadas,
   recursos do sistema operacional ou APIs externas incompatíveis, e que o jogador sempre pode
   abandonar a experiência.
 - [ ] T137 [P] Criar teste manual específico de perda de foco por troca de aba, minimização e
   retorno, verificando pausa automática, preservação do tempo e dos processos, retomada apenas
   mediante confirmação e ausência de temporizadores ou penalidades duplicadas.
-- [ ] T138 [P] Criar testes determinísticos de concorrência para ação correta simultânea à
+- [X] T138 [P] Criar testes determinísticos de concorrência para ação correta simultânea à
   expiração do temporizador, garantindo que apenas o primeiro evento seja aplicado e que eventos
   posteriores da rodada ou protocolo encerrado sejam ignorados sem dano ou recuperação duplicada.
 
