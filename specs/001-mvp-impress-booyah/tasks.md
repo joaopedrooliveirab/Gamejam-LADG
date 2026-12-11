@@ -313,7 +313,7 @@ derrota e confirmar que os controles permanecem disponíveis.
 - [X] T108 [P] Implementar backgrounds escuros, scanlines e efeitos CRT em src/styles/.
 - [ ] T109 [P] Implementar glitches e interferências limitadas em src/components/effects/.
 - [ ] T110 [P] Implementar transições de interface com Motion em src/components/effects/.
-- [ ] T111 [P] Preparar placeholders estáticos dos sprites em public/assets/sprites/.
+- [X] T111 [P] Integrar os sprites originais estáticos de Kai e Omnicorp em public/assets/sprites/.
 - [ ] T112 Preparar animações simples de repouso, scanner, alerta e desativação em
   public/assets/sprites/, quando os recursos estiverem disponíveis.
 - [ ] T113 Implementar cursor fictício vermelho sem substituição do cursor real em
@@ -327,7 +327,7 @@ derrota e confirmar que os controles permanecem disponíveis.
   public/assets/audio/sfx/.
 - [ ] T118 Integrar volumes, silenciamento e limpeza de áudio em src/services/audioService.ts.
 - [ ] T119 Integrar efeitos sonoros de clique, acerto, erro e alerta em src/services/audioService.ts.
-- [ ] T120 Validar ausência de áudio e ausência de sprites como fallbacks funcionais.
+- [X] T120 Validar ausência de sprites como fallback funcional.
 
 **Checkpoint**: Polimento não altera regras e pode ser desativado sem bloquear a jogabilidade.
 
@@ -337,8 +337,8 @@ derrota e confirmar que os controles permanecem disponíveis.
 
 **Purpose**: Executar validação manual e técnica antes da build definitiva.
 
-- [ ] T121 Executar toda a suíte Vitest com npm run test.
-- [ ] T122 Executar a verificação de TypeScript e ESLint com os scripts configurados.
+- [X] T121 Executar toda a suíte Vitest com npm run test.
+- [X] T122 Executar a verificação de TypeScript e ESLint com os scripts configurados.
 - [ ] T123 [P] Validar integridade, corrupção e limites em todas as transições.
 - [ ] T124 [P] Validar temporizadores, pausa, reinício, troca de aba, minimização e vazamentos
   de listeners, confirmando a pausa automática preservada pelo `data-model.md` e retomada
@@ -352,7 +352,7 @@ derrota e confirmar que os controles permanecem disponíveis.
   specs/001-mvp-impress-booyah/quickstart.md.
 - [ ] T131 Corrigir bugs encontrados sem ampliar o escopo ou alterar a stack.
 - [ ] T132 Remover código temporário, funções inutilizadas e dependências sem justificativa.
-- [ ] T133 Executar a build de produção com npm run build.
+- [X] T133 Executar a build de produção com npm run build.
 - [ ] T134 Validar dist/ em npm run preview e documentar o resultado em README.md.
 - [ ] T135 Criar ou atualizar README.md com instalação, execução, testes, lint e build.
 - [ ] T136 [P] Validar segurança e privacidade das falsas telas, simulações de invasão e

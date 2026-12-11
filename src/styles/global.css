@@ -438,12 +438,6 @@
   justify-items: center;
 }
 
-.character-slot--hostile .artwork-silhouette {
-  border-color: rgb(255 0 51 / 48%);
-  color: var(--color-threat);
-  background: rgb(255 0 51 / 4%);
-}
-
 .artwork-label {
   display: flex;
   justify-content: space-between;
@@ -452,27 +446,98 @@
   letter-spacing: 0.12em;
 }
 
-.artwork-silhouette {
-  display: grid;
-  width: 6rem;
-  aspect-ratio: 1;
-  place-items: center;
-  justify-self: center;
-  border: 1px dashed rgb(57 255 136 / 42%);
-  color: var(--color-player);
-  font-family: var(--font-display);
-  font-size: 3rem;
-  font-weight: 700;
-  clip-path: polygon(50% 0, 88% 18%, 100% 50%, 80% 90%, 50% 100%, 17% 83%, 0 50%, 16% 17%);
-  background: rgb(57 255 136 / 4%);
-}
-
 .artwork-caption {
   color: var(--color-text-secondary);
   font-size: 0.64rem;
   line-height: 1.6;
   text-align: center;
   text-transform: uppercase;
+}
+
+.character-sprite {
+  display: grid;
+  width: clamp(7rem, 10vw, 10.5rem);
+  height: clamp(7rem, 10vw, 10.5rem);
+  place-items: center;
+  overflow: hidden;
+  pointer-events: none;
+  isolation: isolate;
+}
+
+.character-sprite img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 0 12px rgb(57 255 136 / 12%));
+  user-select: none;
+}
+
+.character-sprite--omnicorp img {
+  filter: drop-shadow(0 0 12px rgb(255 0 51 / 14%));
+}
+
+.character-sprite__fallback {
+  display: grid;
+  width: 72%;
+  aspect-ratio: 1;
+  place-items: center;
+  border: 1px dashed rgb(57 255 136 / 52%);
+  color: var(--color-player);
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  background: rgb(57 255 136 / 5%);
+}
+
+.character-sprite--omnicorp .character-sprite__fallback {
+  border-color: rgb(255 0 51 / 52%);
+  color: var(--color-threat);
+  background: rgb(255 0 51 / 5%);
+}
+
+.narrative-composition {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(16rem, 0.55fr);
+  align-items: center;
+  gap: clamp(1.25rem, 4vw, 3rem);
+}
+
+.narrative-copy {
+  min-width: 0;
+}
+
+.narrative-characters {
+  display: flex;
+  min-height: 11rem;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.25rem, 1vw, 0.75rem);
+  border: 1px solid var(--color-border-muted);
+  background:
+    radial-gradient(circle at 30% 50%, rgb(57 255 136 / 7%), transparent 34%),
+    radial-gradient(circle at 70% 50%, rgb(255 0 51 / 7%), transparent 34%);
+  pointer-events: none;
+}
+
+.narrative-characters--threat {
+  background: radial-gradient(circle at center, rgb(255 0 51 / 10%), transparent 54%);
+}
+
+.puzzle-character-strip {
+  display: flex;
+  height: 8.25rem;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.25rem;
+  margin: -0.25rem 0 0.25rem;
+  border-bottom: 1px solid var(--color-border-muted);
+  pointer-events: none;
+}
+
+.puzzle-character-strip .character-sprite {
+  width: 8rem;
+  height: 8rem;
 }
 
 .puzzle-onboarding {
@@ -982,6 +1047,10 @@
   .menu-hero {
     grid-template-columns: minmax(0, 1.2fr) minmax(12rem, 0.8fr);
   }
+
+  .narrative-composition {
+    grid-template-columns: minmax(0, 1fr) minmax(13rem, 0.48fr);
+  }
 }
 
 @media (max-width: 640px) {
@@ -1057,8 +1126,31 @@
     min-height: 12rem;
   }
 
-  .artwork-silhouette {
-    width: 4.5rem;
+  .narrative-composition {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .narrative-characters {
+    min-height: 9rem;
+  }
+
+  .narrative-characters .character-sprite {
+    width: 7.5rem;
+    height: 7.5rem;
+  }
+
+  .character-sprite {
+    width: 7.5rem;
+    height: 7.5rem;
+  }
+
+  .puzzle-character-strip {
+    height: 7rem;
+  }
+
+  .puzzle-character-strip .character-sprite {
+    width: 6.5rem;
+    height: 6.5rem;
   }
 
   .process-area {

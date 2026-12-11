@@ -1,5 +1,6 @@
 import { useCallback, useState } from 'react';
 import { Button } from '../../components/ui/Button';
+import { CharacterSprite } from '../../components/ui/CharacterSprite';
 import { TimerDisplay } from '../../components/ui/TimerDisplay';
 import { BALANCE } from '../../config/balance';
 import { useGameTimer } from '../../hooks/useGameTimer';
@@ -64,6 +65,14 @@ export function NetworkBreachPuzzle() {
 
   return (
     <section className="screen network-breach-puzzle" aria-labelledby="network-title">
+      <div className="puzzle-character-strip" aria-hidden="true">
+        <CharacterSprite character="kai" state="scanner" decorative />
+        <CharacterSprite
+          character="omnicorp"
+          state={feedback.includes('bloqueada') || feedback.includes('Tempo esgotado') ? 'attack' : 'alert'}
+          decorative
+        />
+      </div>
       <p className="screen-eyebrow">Protocolo 03 // topologia simulada</p>
       <h1 id="network-title">Invasão de rede</h1>
       <p className="puzzle-instructions">Selecione nós conectados para alcançar o servidor de destino.</p>

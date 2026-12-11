@@ -1,4 +1,5 @@
 import { Button } from '../components/ui/Button';
+import { CharacterSprite } from '../components/ui/CharacterSprite';
 
 interface MainMenuProps {
   onStart: () => void;
@@ -27,24 +28,16 @@ export function MainMenu({ onStart, onOpenSettings, onOpenCredits }: MainMenuPro
             <Button onClick={onOpenCredits}>Créditos</Button>
           </nav>
         </div>
-        <div className="menu-artwork" aria-hidden="true">
-          <div className="artwork-label">
-            <span>Pré-visualização de recursos</span>
-            <span>KAI_OS</span>
-          </div>
+        <div className="menu-artwork">
           <div className="artwork-characters">
             <div className="character-slot">
-              <div className="artwork-silhouette">K</div>
-              <span className="artwork-caption">Área reservada // Kai</span>
+              <CharacterSprite character="kai" state="idle" decorative />
+              <span className="artwork-caption">Kai // KAI_OS</span>
             </div>
             <div className="character-slot character-slot--hostile">
-              <div className="artwork-silhouette">O</div>
-              <span className="artwork-caption">Área reservada // Omnicorp</span>
+              <CharacterSprite character="omnicorp" state="idle" decorative />
+              <span className="artwork-caption">Omnicorp // ameaça</span>
             </div>
-          </div>
-          <div className="artwork-label">
-            <span>Sprites locais não integrados</span>
-            <span>Placeholder</span>
           </div>
         </div>
       </div>

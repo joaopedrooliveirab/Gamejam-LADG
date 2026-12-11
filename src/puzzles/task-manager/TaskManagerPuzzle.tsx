@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Button } from '../../components/ui/Button';
+import { CharacterSprite } from '../../components/ui/CharacterSprite';
 import { TimerDisplay } from '../../components/ui/TimerDisplay';
 import { BALANCE } from '../../config/balance';
 import { useGameStore } from '../../store/gameStore';
@@ -180,6 +181,14 @@ export function TaskManagerPuzzle() {
 
   return (
     <section className="screen task-manager-puzzle" aria-labelledby="task-title">
+      <div className="puzzle-character-strip" aria-hidden="true">
+        <CharacterSprite character="kai" state="scanner" decorative />
+        <CharacterSprite
+          character="omnicorp"
+          state={feedback.includes('legítimo') || feedback.includes('expirou') || feedback.includes('Tempo esgotado') ? 'attack' : 'alert'}
+          decorative
+        />
+      </div>
       <p className="screen-eyebrow">Protocolo 02 // monitor de processos</p>
       <h1 id="task-title">Gerenciamento de processos</h1>
       <p className="puzzle-instructions">

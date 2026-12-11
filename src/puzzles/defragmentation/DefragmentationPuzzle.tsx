@@ -2,6 +2,7 @@ import { motion, useReducedMotion } from 'motion/react';
 import { useCallback, useRef, useState } from 'react';
 import type { DragEvent } from 'react';
 import { Button } from '../../components/ui/Button';
+import { CharacterSprite } from '../../components/ui/CharacterSprite';
 import { TimerDisplay } from '../../components/ui/TimerDisplay';
 import { useGameTimer } from '../../hooks/useGameTimer';
 import { useGameStore } from '../../store/gameStore';
@@ -146,6 +147,14 @@ function DefragmentationRound({ roundIndex, onRoundComplete }: DefragmentationRo
 
   return (
     <section className="screen defragmentation-puzzle" aria-labelledby="defrag-title">
+      <div className="puzzle-character-strip" aria-hidden="true">
+        <CharacterSprite character="kai" state="scanner" decorative />
+        <CharacterSprite
+          character="omnicorp"
+          state={feedback.includes('incorreta') || feedback.includes('Tempo esgotado') ? 'attack' : 'idle'}
+          decorative
+        />
+      </div>
       <p className="screen-eyebrow">Protocolo 01 // reconstrução de dados</p>
       <h1 id="defrag-title">Desfragmentação</h1>
       <p className="round-marker">Rodada {round.roundNumber} de 3</p>
