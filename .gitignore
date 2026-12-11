@@ -32,3 +32,6 @@ Thumbs.db
 # Editores e IDEs
 .vscode/
 .idea/
+
+# Zip
+/IMPRESS_BOOYAH.zip
