@@ -285,20 +285,20 @@ alterar preferências.
 **Independent Test**: Ativar eventos em início, acerto, erro, integridade crítica, vitória e
 derrota e confirmar que os controles permanecem disponíveis.
 
-- [ ] T099 [P] [US6] Criar tipos de evento da IA em src/types/narrative.ts,
+- [X] T099 [P] [US6] Criar tipos de evento da IA em src/types/narrative.ts,
   citando `data-model.md` — `Evento da IA` e seus gatilhos.
-- [ ] T100 [P] [US6] Definir mensagens estáticas da IA em src/data/aiMessages.ts.
-- [ ] T101 [US6] Implementar painel de comunicação da IA em
+- [X] T100 [P] [US6] Definir mensagens estáticas da IA em src/data/aiMessages.ts.
+- [X] T101 [US6] Implementar painel de comunicação da IA em
   src/components/layout/AiCommunicationPanel.tsx.
-- [ ] T102 [US6] Implementar terminal de eventos em src/components/ui/EventTerminal.tsx.
-- [ ] T103 [US6] Integrar eventos narrativos obrigatórios a início da invasão, início e conclusão
+- [X] T102 [US6] Implementar terminal de eventos em src/components/ui/EventTerminal.tsx.
+- [X] T103 [US6] Integrar eventos narrativos obrigatórios a início da invasão, início e conclusão
   de protocolos, acertos, erros, integridade crítica, vitória e derrota em
   src/store/gameStore.ts.
-- [ ] T104 [US6] Implementar sobreposições limitadas de interferência em
+- [X] T104 [US6] Implementar sobreposições limitadas de interferência em
   src/components/effects/.
-- [ ] T105 [US6] Garantir que efeitos não interceptem o mouse e respeitam redução de efeitos em
+- [X] T105 [US6] Garantir que efeitos não interceptem o mouse e respeitam redução de efeitos em
   src/components/effects/.
-- [ ] T106 [P] [US6] Criar testes de seleção de eventos narrativos em
+- [X] T106 [P] [US6] Criar testes de seleção de eventos narrativos em
   tests/unit/narrative.test.ts.
 
 **Checkpoint**: US6 aumenta tensão sem bloquear puzzle, cursor real ou controles de saída.

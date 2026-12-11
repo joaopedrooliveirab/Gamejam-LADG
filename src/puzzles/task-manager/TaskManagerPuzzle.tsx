@@ -118,6 +118,10 @@ export function TaskManagerPuzzle() {
       if (session.activeProcessCount !== previousCount) syncAttempt();
       if (damage > 0) {
         setFeedback('Uma ameaça expirou. -5 pontos de integridade.');
+        useGameStore.getState().publishNarrativeEvent('PLAYER_ERROR', {
+          protocol: 'TASK_MANAGER',
+          source: 'task-manager',
+        });
         applyProcessDamage(damage);
       }
     }, 250);
@@ -157,11 +161,19 @@ export function TaskManagerPuzzle() {
 
     if (result.kind === 'LEGITIMATE') {
       setFeedback('Processo legítimo encerrado. -10 pontos de integridade.');
+      useGameStore.getState().publishNarrativeEvent('PLAYER_ERROR', {
+        protocol: 'TASK_MANAGER',
+        source: 'task-manager',
+      });
       applyProcessDamage(result.damage);
     } else if (result.neutralized) {
       setFeedback(
         `Ameaça neutralizada. ${session.neutralizedCount}/${BALANCE.taskManager.requiredNeutralizations}.`,
       );
+      useGameStore.getState().publishNarrativeEvent('PLAYER_SUCCESS', {
+        protocol: 'TASK_MANAGER',
+        source: 'task-manager',
+      });
       if (completed) {
         stopTimers();
         deadlineRef.current = null;

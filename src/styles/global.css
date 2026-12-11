@@ -244,7 +244,18 @@
 }
 
 .game-stage {
+  position: relative;
   min-width: 0;
+}
+
+.narrative-interference {
+  position: absolute;
+  z-index: 1;
+  inset: 2.75rem 0 auto;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgb(255 0 51 / 42%), transparent);
+  pointer-events: none;
+  opacity: 0.7;
 }
 
 .game-stage-toolbar {
@@ -522,6 +533,58 @@
 
 .narrative-characters--threat {
   background: radial-gradient(circle at center, rgb(255 0 51 / 10%), transparent 54%);
+}
+
+.ai-communication-panel {
+  display: grid;
+  grid-template-columns: 4.25rem minmax(0, 1fr);
+  min-height: 6.75rem;
+  align-items: center;
+  gap: 0.65rem;
+  border: 1px solid rgb(255 0 51 / 38%);
+  padding: 0.55rem;
+  background:
+    linear-gradient(135deg, rgb(255 0 51 / 8%), transparent 62%),
+    rgb(10 12 11 / 96%);
+  pointer-events: none;
+}
+
+.ai-communication-panel--urgent {
+  border-color: rgb(255 0 51 / 72%);
+  box-shadow: inset 0 0 24px rgb(255 0 51 / 7%);
+}
+
+.ai-communication-avatar {
+  display: grid;
+  width: 4.25rem;
+  height: 4.25rem;
+  place-items: center;
+  overflow: hidden;
+}
+
+.ai-communication-avatar .character-sprite {
+  width: 4.25rem;
+  height: 4.25rem;
+}
+
+.ai-communication-copy {
+  min-width: 0;
+}
+
+.ai-communication-speaker {
+  display: block;
+  color: var(--color-threat);
+  font-size: 0.58rem;
+  letter-spacing: 0.1em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.ai-communication-copy p {
+  margin: 0.35rem 0 0;
+  color: var(--color-text-primary);
+  font-size: 0.72rem;
+  line-height: 1.45;
 }
 
 .puzzle-character-strip {

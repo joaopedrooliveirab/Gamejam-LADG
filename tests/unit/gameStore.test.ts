@@ -59,6 +59,8 @@ describe('game store', () => {
     expect(state.isPaused).toBe(false);
     expect(state.completedProtocols).toEqual([]);
     expect(state.elapsedSeconds).toBe(0);
+    expect(state.narrativeEvent).toBeNull();
+    expect(state.narrativeHistory).toEqual([]);
   });
 
   it('valida transições sequenciais e impede vitória indevida', () => {

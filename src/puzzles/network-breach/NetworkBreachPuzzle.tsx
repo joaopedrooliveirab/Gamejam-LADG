@@ -27,6 +27,10 @@ export function NetworkBreachPuzzle() {
       `Tempo esgotado. -${BALANCE.networkBreach.timeoutDamage} pontos de integridade. O mapa atual foi reiniciado.`,
     );
     applyDamage(BALANCE.networkBreach.timeoutDamage);
+    useGameStore.getState().publishNarrativeEvent('PLAYER_ERROR', {
+      protocol: 'NETWORK_BREACH',
+      source: 'network-breach',
+    });
   }, [applyDamage, session, snapshot.runId, syncSnapshot]);
 
   const remainingSeconds = useGameTimer({
@@ -52,6 +56,15 @@ export function NetworkBreachPuzzle() {
 
     if (outcome.selection.penalty > 0) {
       applyDamage(outcome.selection.penalty);
+      useGameStore.getState().publishNarrativeEvent('PLAYER_ERROR', {
+        protocol: 'NETWORK_BREACH',
+        source: 'network-breach',
+      });
+    } else if (outcome.selection.moved) {
+      useGameStore.getState().publishNarrativeEvent('PLAYER_SUCCESS', {
+        protocol: 'NETWORK_BREACH',
+        source: 'network-breach',
+      });
     }
     if (outcome.mapCompleted && outcome.protocolCompleted) {
       setFeedback('Os dois mapas foram invadidos. Iniciando extração dos dados.');

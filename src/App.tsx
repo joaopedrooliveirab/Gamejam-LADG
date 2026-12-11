@@ -6,6 +6,8 @@ import { CorruptionIndicator } from './components/ui/CorruptionIndicator';
 import { EventTerminal } from './components/ui/EventTerminal';
 import { IntegrityBar } from './components/ui/IntegrityBar';
 import { ProgressIndicator } from './components/ui/ProgressIndicator';
+import { AiCommunicationPanel } from './components/layout/AiCommunicationPanel';
+import { NarrativeInterference } from './components/effects/NarrativeInterference';
 import { GameOver } from './screens/GameOver';
 import { Introduction } from './screens/Introduction';
 import { MainMenu } from './screens/MainMenu';
@@ -56,6 +58,9 @@ export default function App() {
   const restart = useGameStore((state) => state.restart);
   const returnToMenu = useGameStore((state) => state.returnToMenu);
   const reduceEffects = useSettingsStore((state) => state.reduceEffects);
+  const isPaused = useGameStore((state) => state.isPaused);
+  const narrativeEvent = useGameStore((state) => state.narrativeEvent);
+  const narrativeHistory = useGameStore((state) => state.narrativeHistory);
 
   const beginFirstProtocol = () => startProtocol('DEFRAGMENTATION');
 
@@ -113,9 +118,16 @@ export default function App() {
               <CorruptionIndicator corruption={corruption} />
               <ProgressIndicator completed={completedProtocols.length} total={3} />
             </div>
-            <EventTerminal events={['KAI_OS inicializado', 'Invasão em curso']} />
+            <AiCommunicationPanel event={narrativeEvent} isPaused={isPaused} />
+            <EventTerminal
+              events={narrativeHistory.map((event) => event.message)}
+            />
           </aside>
           <section className="game-stage" aria-label="Área de jogo">
+            <NarrativeInterference
+              event={narrativeEvent}
+              reduceEffects={reduceEffects}
+            />
             <div className="game-stage-toolbar">
               <span className="stage-label">Canal de controle // KAI_OS</span>
               <PauseMenu

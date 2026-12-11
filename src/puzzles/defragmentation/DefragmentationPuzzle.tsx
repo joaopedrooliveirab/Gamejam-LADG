@@ -53,6 +53,10 @@ function DefragmentationRound({ roundIndex, onRoundComplete }: DefragmentationRo
   const handleTimeout = useCallback(() => {
     if (!gateRef.current.tryProcess()) return;
     applyDamage(15);
+    useGameStore.getState().publishNarrativeEvent('PLAYER_ERROR', {
+      protocol: 'DEFRAGMENTATION',
+      source: 'defragmentation',
+    });
     setFeedback('Tempo esgotado. -15 pontos de integridade.');
     if (integrity > 15) {
       setAnswer(createFragmentAnswer(round.word));
@@ -131,10 +135,18 @@ function DefragmentationRound({ roundIndex, onRoundComplete }: DefragmentationRo
     if (!result.correct) {
       gateRef.current = createEventGate();
       applyDamage(10);
+      useGameStore.getState().publishNarrativeEvent('PLAYER_ERROR', {
+        protocol: 'DEFRAGMENTATION',
+        source: 'defragmentation',
+      });
       setFeedback('Senha incorreta. -10 pontos de integridade.');
       return;
     }
 
+    useGameStore.getState().publishNarrativeEvent('PLAYER_SUCCESS', {
+      protocol: 'DEFRAGMENTATION',
+      source: 'defragmentation',
+    });
     setFeedback(`Senha correta na rodada ${round.roundNumber}.`);
     if (round.roundNumber === 3) {
       useGameStore.getState().completeProtocol('DEFRAGMENTATION');
