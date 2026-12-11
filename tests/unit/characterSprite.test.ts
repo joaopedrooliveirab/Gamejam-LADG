@@ -1,5 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { getCharacterSpritePath } from '../../src/components/ui/characterSpriteResources';
+import {
+  getCharacterSpritePath,
+  getNextSpriteFrame,
+} from '../../src/components/ui/characterSpriteResources';
 
 describe('mapeamento de sprites dos personagens', () => {
   it('resolve os estados estáticos de Kai e seus dois frames', () => {
@@ -18,5 +21,18 @@ describe('mapeamento de sprites dos personagens', () => {
 
   it('usa o primeiro frame quando o frame não é informado', () => {
     expect(getCharacterSpritePath('omnicorp', 'idle')).toBe('/assets/sprites/omnicorp/omnicorp_idle_01.png');
+  });
+
+  it('alterna frames em estados contínuos e fixa o segundo frame em ataque', () => {
+    expect(getNextSpriteFrame('idle', 1)).toBe(2);
+    expect(getNextSpriteFrame('scanner', 2)).toBe(1);
+    expect(getNextSpriteFrame('alert', 1)).toBe(2);
+    expect(getNextSpriteFrame('attack', 1)).toBe(2);
+    expect(getNextSpriteFrame('attack', 2)).toBe(2);
+  });
+
+  it('mantém shutdown no último frame após concluir a transição', () => {
+    expect(getNextSpriteFrame('shutdown', 1)).toBe(2);
+    expect(getNextSpriteFrame('shutdown', 2)).toBe(2);
   });
 });

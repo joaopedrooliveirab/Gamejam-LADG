@@ -109,7 +109,11 @@ export default function App() {
   }
 
   return (
-    <KaiOsLayout protocolName={systemLabel(status)} reduceEffects={reduceEffects}>
+    <KaiOsLayout
+      protocolName={systemLabel(status)}
+      reduceEffects={reduceEffects}
+      integrity={integrity}
+    >
       {status === 'MENU' ? content : (
         <div className="game-workspace">
           <aside className="system-telemetry" aria-label="Telemetria do sistema">
@@ -118,7 +122,11 @@ export default function App() {
               <CorruptionIndicator corruption={corruption} />
               <ProgressIndicator completed={completedProtocols.length} total={3} />
             </div>
-            <AiCommunicationPanel event={narrativeEvent} isPaused={isPaused} />
+            <AiCommunicationPanel
+              key={narrativeEvent?.id ?? 'narrative-initial'}
+              event={narrativeEvent}
+              isPaused={isPaused}
+            />
             <EventTerminal
               events={narrativeHistory.map((event) => event.message)}
             />
@@ -127,6 +135,8 @@ export default function App() {
             <NarrativeInterference
               event={narrativeEvent}
               reduceEffects={reduceEffects}
+              paused={isPaused}
+              integrity={integrity}
             />
             <div className="game-stage-toolbar">
               <span className="stage-label">Canal de controle // KAI_OS</span>

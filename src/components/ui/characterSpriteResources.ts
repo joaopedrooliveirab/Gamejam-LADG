@@ -38,3 +38,13 @@ export function getCharacterSpritePath(
 
   return `${import.meta.env.BASE_URL}assets/sprites/${character}/${files[frame - 1]}`;
 }
+
+export function getNextSpriteFrame(
+  state: CharacterState,
+  currentFrame: CharacterFrame,
+): CharacterFrame {
+  if (state === 'attack' || state === 'shutdown') {
+    return currentFrame === 1 ? 2 : 2;
+  }
+  return currentFrame === 1 ? 2 : 1;
+}

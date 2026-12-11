@@ -311,11 +311,11 @@ derrota e confirmar que os controles permanecem disponíveis.
 
 - [X] T107 [P] Consolidar tokens visuais em src/styles/variables.css e src/styles/theme.css.
 - [X] T108 [P] Implementar backgrounds escuros, scanlines e efeitos CRT em src/styles/.
-- [ ] T109 [P] Implementar glitches e interferências limitadas em src/components/effects/.
+- [X] T109 [P] Implementar interferências limitadas baseadas em integridade e redução de efeitos em src/components/effects/.
 - [ ] T110 [P] Implementar transições de interface com Motion em src/components/effects/.
 - [X] T111 [P] Integrar os sprites originais estáticos de Kai e Omnicorp em public/assets/sprites/.
-- [ ] T112 Preparar animações simples de repouso, scanner, alerta e desativação em
-  public/assets/sprites/, quando os recursos estiverem disponíveis.
+- [X] T112 Implementar animações simples por alternância dos dois frames em CharacterSprite
+  para repouso, scanner, alerta, ataque e desativação.
 - [ ] T113 Implementar cursor fictício vermelho sem substituição do cursor real em
   src/components/effects/FakeCursor.tsx.
 - [ ] T114 Implementar falsas janelas de erro com duração limitada em

@@ -1,14 +1,20 @@
 import type { ReactNode } from 'react';
+import { getIntegrityLevel } from '../../utils/integrity';
 
 interface KaiOsLayoutProps {
   protocolName: string;
   reduceEffects: boolean;
+  integrity: number;
   children: ReactNode;
 }
 
-export function KaiOsLayout({ protocolName, reduceEffects, children }: KaiOsLayoutProps) {
+export function KaiOsLayout({ protocolName, reduceEffects, integrity, children }: KaiOsLayoutProps) {
   return (
-    <main className="kai-os-layout" data-reduce-effects={reduceEffects}>
+    <main
+      className="kai-os-layout"
+      data-reduce-effects={reduceEffects}
+      data-integrity-level={getIntegrityLevel(integrity)}
+    >
       <header className="kai-os-header">
         <div className="kai-os-brand">
           <span className="kai-os-mark" aria-hidden="true">K/</span>
